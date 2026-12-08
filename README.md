@@ -70,6 +70,14 @@ python -m oulipo_memory_deck render --out generated/print.html
 Open `generated/print.html` and print it. Paper deck, propped-open silverware
 drawer included.
 
+For a workshop, print the prompts before anyone reads the sample memories:
+
+```bash
+python -m oulipo_memory_deck render --prompts-only --out generated/workshop.html
+```
+
+Each sheet keeps the plain and swapped lines, with space for a 40–80 word memory.
+
 ## Why there's no model writing the vignettes
 
 If a model writes the vignette, the swap is just decoration — you could delete it

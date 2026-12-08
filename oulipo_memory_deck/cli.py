@@ -31,6 +31,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     render = sub.add_parser("render", help="render the deck to a static page")
     render.add_argument(
+        "--prompts-only", action="store_true",
+        help="print the two lines and space to write your own vignette",
+    )
+    render.add_argument(
         "--out",
         default="generated/print.html",
         help="output path (default: generated/print.html)",
@@ -54,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         return validate_all(root)
     if cmd == "render":
         from .render import render_all
-        return render_all(root, Path(args.out))
+        return render_all(root, Path(args.out), prompts_only=args.prompts_only)
 
     parser.print_help()
     return 1

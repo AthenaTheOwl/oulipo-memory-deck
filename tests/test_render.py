@@ -3,11 +3,24 @@
 from __future__ import annotations
 
 import re
+import html
 from pathlib import Path
 
 import yaml
 
 from oulipo_memory_deck.render import render_all, render_deck
+
+
+def test_workshop_sheets_keep_both_lines_and_leave_the_story_to_the_player(repo_root, tmp_path):
+    out = tmp_path / "workshop.html"
+    assert render_all(repo_root, out, prompts_only=True) == 0
+    page = out.read_text(encoding="utf-8")
+    assert page.count('<div class="writing-space"') == 8
+    for card_path in (repo_root / "cards" / "objects").glob("*.yaml"):
+        card = yaml.safe_load(card_path.read_text(encoding="utf-8"))
+        assert html.escape(card["base_line"]) in page
+        assert html.escape(card["s_plus_7_line"]) in page
+        assert html.escape(card["vignette"]) not in page
 
 
 def test_render_deck_returns_html_with_all_cards(repo_root):
