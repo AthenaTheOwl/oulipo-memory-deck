@@ -11,6 +11,18 @@ import yaml
 from oulipo_memory_deck.render import render_all, render_deck
 
 
+def test_cut_sheet_prints_each_prompt_without_revealing_any_vignette(repo_root, tmp_path):
+    out = tmp_path / "slips.html"
+    assert render_all(repo_root, out, cut_sheet=True) == 0
+    page = out.read_text(encoding="utf-8")
+    assert page.count('class="instruction"') == 8
+    for path in (repo_root / "cards" / "objects").glob("*.yaml"):
+        card = yaml.safe_load(path.read_text(encoding="utf-8"))
+        assert html.escape(card["base_line"]) in page
+        assert html.escape(card["s_plus_7_line"]) in page
+        assert html.escape(card["vignette"]) not in page
+
+
 def test_workshop_sheets_keep_both_lines_and_leave_the_story_to_the_player(repo_root, tmp_path):
     out = tmp_path / "workshop.html"
     assert render_all(repo_root, out, prompts_only=True) == 0

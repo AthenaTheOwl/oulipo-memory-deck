@@ -30,9 +30,14 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     render = sub.add_parser("render", help="render the deck to a static page")
-    render.add_argument(
+    format_group = render.add_mutually_exclusive_group()
+    format_group.add_argument(
         "--prompts-only", action="store_true",
         help="print the two lines and space to write your own vignette",
+    )
+    format_group.add_argument(
+        "--cut-sheet", action="store_true",
+        help="put all eight prompt slips on one sheet to cut and deal",
     )
     render.add_argument(
         "--out",
@@ -58,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
         return validate_all(root)
     if cmd == "render":
         from .render import render_all
-        return render_all(root, Path(args.out), prompts_only=args.prompts_only)
+        return render_all(root, Path(args.out), prompts_only=args.prompts_only, cut_sheet=args.cut_sheet)
 
     parser.print_help()
     return 1

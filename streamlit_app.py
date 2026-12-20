@@ -35,44 +35,49 @@ if not cards_dir.exists() or not any(cards_dir.glob("*.yaml")):
 
 rows = load_rows(ROOT)
 
-total_swaps = sum(r["swaps"] for r in rows)
-most = rows[0]
-avg_words = round(sum(r["vignette_words"] for r in rows) / len(rows))
-
-col1, col2, col3 = st.columns(3)
-col1.metric("cards", len(rows))
-col2.metric("nouns swapped", total_swaps)
-col3.metric("avg vignette words", avg_words)
-
-st.info(
-    f"most-transformed card: '{most['object']}' "
-    f"({most['swaps']} nouns swapped)."
-)
-
-st.subheader("the deck, ranked by S+7 transform")
-table = [
-    {
-        "object": r["object"],
-        "swaps": r["swaps"],
-        "vignette words": r["vignette_words"],
-        "s+7 line": r["s_plus_7_line"],
-    }
-    for r in rows
-]
-st.dataframe(table, use_container_width=True, hide_index=True)
-
-st.subheader("browse a card")
+st.subheader("Take a card")
 objects = [r["object"] for r in rows]
 choice = st.selectbox("pick an object", objects)
 card = next(r for r in rows if r["object"] == choice)
 
 st.markdown(f"**base line**  \n_{card['base_line']}_")
 st.markdown(f"**S+7 line**  \n**{card['s_plus_7_line']}**")
-st.markdown("**vignette**")
-st.write(card["vignette"])
-st.caption(
-    f"{card['swaps']} nouns swapped  |  {card['vignette_words']} words"
+st.write("Take one detail from the second line and write a 40–80 word memory on paper.")
+with st.expander("Read the example memory"):
+    st.write(card["vignette"])
+    st.caption(f"{card['vignette_words']} words")
+st.download_button(
+    "Download eight prompt slips (one-page PDF)",
+    data=(ROOT / "docs" / "eight-prompt-slips.pdf").read_bytes(),
+    file_name="oulipo-memory-slips.pdf",
+    mime="application/pdf",
 )
+
+with st.expander("Compare all eight cards"):
+    total_swaps = sum(r["swaps"] for r in rows)
+    most = rows[0]
+    avg_words = round(sum(r["vignette_words"] for r in rows) / len(rows))
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("cards", len(rows))
+    col2.metric("nouns swapped", total_swaps)
+    col3.metric("avg vignette words", avg_words)
+
+    st.info(
+        f"most-transformed card: '{most['object']}' "
+        f"({most['swaps']} nouns swapped)."
+    )
+
+    table = [
+        {
+            "object": r["object"],
+            "swaps": r["swaps"],
+            "vignette words": r["vignette_words"],
+            "s+7 line": r["s_plus_7_line"],
+        }
+        for r in rows
+    ]
+    st.dataframe(table, use_container_width=True, hide_index=True)
 
 st.divider()
 st.subheader("run the S+7 transform on your own line")

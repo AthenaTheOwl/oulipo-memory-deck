@@ -32,6 +32,8 @@ solve them. The constraint does the work, not a heuristic.
 
 ## Try it
 
+[Print eight prompt slips on one sheet (PDF)](docs/eight-prompt-slips.pdf). Cut and deal one slip to each writer. Read the two lines, pick one physical detail the second line brings back, and write a 40–80 word memory on scrap paper. The examples stay in the deck until everyone has had a turn.
+
 ```bash
 python -m oulipo_memory_deck show
 ```
@@ -77,6 +79,8 @@ python -m oulipo_memory_deck render --prompts-only --out generated/workshop.html
 ```
 
 Each sheet keeps the plain and swapped lines, with space for a 40–80 word memory.
+
+For the compact cut-and-deal version, run `python -m oulipo_memory_deck render --cut-sheet --out generated/slips.html` and print at actual size. The PDF linked above is a Letter print of that page. The same page also fits A4.
 
 ## Why there's no model writing the vignettes
 
