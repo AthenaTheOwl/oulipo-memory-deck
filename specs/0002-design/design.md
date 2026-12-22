@@ -1,4 +1,4 @@
-# Spec 0002 — Design
+# Spec 0002: Design
 
 Foundation shipped the swap, the schema, the renderer, and a small
 curated dictionary. This iteration tightens the discipline around

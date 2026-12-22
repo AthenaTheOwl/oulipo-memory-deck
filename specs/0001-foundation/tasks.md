@@ -1,18 +1,18 @@
-# Spec 0001 — Tasks
+# Spec 0001: Tasks
 
 Ordered for the first 2-3 PRs.
 
-## PR 1 — schema, dictionary, swap script
+## PR 1: schema, dictionary, swap script
 
 - [ ] Write `schemas/card.schema.json` (R-OMD-002).
 - [ ] Commit `dictionaries/common-nouns.txt` v1 (R-OMD-004).
-- [ ] Write `scripts/s_plus_7.py` (R-OMD-005) — pure function plus
+- [ ] Write `scripts/s_plus_7.py` (R-OMD-005): pure function plus
       `--check-determinism` mode (R-OMD-006).
 - [ ] Write `tests/test_swap_determinism.py` and
       `tests/test_swap_wraparound.py`.
 - [ ] Write `tests/test_no_network.py` (R-OMD-010).
 
-## PR 2 — first 4 cards + renderer
+## PR 2: first 4 cards + renderer
 
 - [ ] Write `cards/objects/kettle.yaml`, `hinge.yaml`, `key.yaml`,
       `lamp.yaml`.
@@ -24,7 +24,7 @@ Ordered for the first 2-3 PRs.
 - [ ] Write `scripts/validate_cards.py` (R-OMD-008).
 - [ ] Render the page and confirm it opens cleanly in a browser.
 
-## PR 3 — remaining 4 cards + voice gates
+## PR 3: remaining 4 cards + voice gates
 
 - [ ] Add `mirror.yaml`, `radio.yaml`, `spoon.yaml`, `window.yaml`.
 - [ ] Copy `scripts/voice_lint.py` from portfolio (R-OMD-009).

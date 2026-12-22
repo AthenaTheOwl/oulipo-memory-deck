@@ -1,8 +1,8 @@
-# Spec 0002 — Tasks
+# Spec 0002: Tasks
 
 Ordered for the first two PRs after foundation.
 
-## PR 1 — pin sha256 + voice + spec_check
+## PR 1: pin sha256 + voice + spec_check
 
 - [ ] Compute the sha256 of `dictionaries/common-nouns.txt` and pin
       it in `INDEX.json` (R-OMD-101).
@@ -14,7 +14,7 @@ Ordered for the first two PRs after foundation.
 - [ ] Add `oulipo_memory_deck/spec_check.py` and run it from CI / a
       dedicated subcommand (R-OMD-103).
 
-## PR 2 — dictionary v2 + print-and-play
+## PR 2: dictionary v2 + print-and-play
 
 - [ ] Curate `dictionaries/common-nouns-v2.txt` (~1200 nouns).
 - [ ] Register it in `INDEX.json` with its sha (R-OMD-104).

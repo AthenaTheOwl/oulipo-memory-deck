@@ -11,29 +11,29 @@ gate runs green against a fixture.
 
 ## Files added
 
-- `schemas/card.schema.json` — R-OMD-002. Required: `id`, `object`,
+- `schemas/card.schema.json`: R-OMD-002. Required: `id`, `object`,
   `base_line`, `s_plus_7_line`, `vignette`, `dictionary_id`,
   `dictionary_version`. `vignette` is a string; the word-count
   range is enforced by `validate_cards.py` rather than the schema
   itself.
-- `dictionaries/common-nouns.txt` — v1. ~1200 newline-delimited
+- `dictionaries/common-nouns.txt`: v1. ~1200 newline-delimited
   English nouns. Ordering is the canonical S+7 walk order; the
   file's `sha256` is recorded in `dictionaries/INDEX.json` as
   `dictionary_version = "v1"` along with a short provenance note.
-- `dictionaries/INDEX.json` — maps `dictionary_id` to
+- `dictionaries/INDEX.json`: maps `dictionary_id` to
   `{file, sha256, version, provenance}`.
-- `scripts/s_plus_7.py` — R-OMD-005. Pure function plus CLI:
+- `scripts/s_plus_7.py`: R-OMD-005. Pure function plus CLI:
   - `s_plus_7.py <yaml-file>` prints the swap result.
   - `s_plus_7.py --check-determinism` walks all cards in
     `cards/objects/` and exits non-zero on any mismatch.
-- `tests/test_swap_determinism.py` — two-pass invariance test
+- `tests/test_swap_determinism.py`: two-pass invariance test
   against fixture inputs.
-- `tests/test_swap_wraparound.py` — verifies the modulo-wrap at the
+- `tests/test_swap_wraparound.py`: verifies the modulo-wrap at the
   dictionary end.
-- `tests/test_no_network.py` — uses a `socket.socket` monkeypatch to
+- `tests/test_no_network.py`: uses a `socket.socket` monkeypatch to
   assert `s_plus_7.py` opens zero sockets.
-- `tests/fixtures/` — small fixture dictionary + 2 fixture lines.
-- `pyproject.toml` — `pyyaml`, `jsonschema`, `pytest`, `ruff`.
+- `tests/fixtures/`: small fixture dictionary + 2 fixture lines.
+- `pyproject.toml`: `pyyaml`, `jsonschema`, `pytest`, `ruff`.
 
 ## Files changed
 
@@ -65,7 +65,7 @@ exits zero because no cards exist yet (the walk is empty).
       `INDEX.json`; the test suite re-computes it and confirms
       match.
 - [ ] `s_plus_7.py` is a pure function; the CLI is a thin wrapper.
-- [ ] Determinism check is genuinely deterministic — the same input
+- [ ] Determinism check is genuinely deterministic: the same input
       twice in the same Python process produces the same output.
 - [ ] No network code anywhere in the swap script.
 - [ ] Tokenization rule is documented inline at the top of
