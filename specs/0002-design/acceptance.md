@@ -1,4 +1,4 @@
-# Spec 0002 — Acceptance
+# Spec 0002: Acceptance
 
 Spec 0002 is done when the following hold.
 

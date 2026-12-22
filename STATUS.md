@@ -26,7 +26,7 @@ v0.1 ships a complete, locally-runnable deck.
 
 ## Known limits
 
-- the dictionary is 40 nouns -- big enough for the eight base lines,
+- the dictionary is 40 nouns, big enough for the eight base lines,
   small enough for a human to read in one screen. it is not the
   ~1200-noun list anticipated in `docs/first-pr.md`; expanding it
   later requires a `v2` tag because committed card `s_plus_7_line`
@@ -42,7 +42,7 @@ v0.1 ships a complete, locally-runnable deck.
   v0.1. the loader computes the sha at read time and surfaces it; a
   future change can pin it without touching the swap algorithm.
 - the validator does not yet enforce the portfolio-wide voice spec on
-  card prose (spec 0001 R-OMD-009 -- planned for a later spec).
+  card prose (spec 0001 R-OMD-009, planned for a later spec).
 
 ## Next feature queue
 

@@ -6,7 +6,7 @@ and somehow it has a whole kitchen behind it. That's the deck.
 
 ## What it is
 
-Eight everyday objects — kettle, hinge, key, lamp, mirror, radio, spoon, window —
+Eight everyday objects (kettle, hinge, key, lamp, mirror, radio, spoon, window)
 each printed on a card. Every card carries one plain line about its object. Run
 that line through the Oulipo S+7 swap and it comes out the other side strange but
 not random, the way a half-remembered room is strange. Then you write a 40-to-80
@@ -38,8 +38,8 @@ solve them. The constraint does the work, not a heuristic.
 python -m oulipo_memory_deck show
 ```
 
-Prints the eight cards ranked by how violently the swap mangled them — most-changed
-first — and spells out the worst offender. Then validate the deck:
+Prints the eight cards ranked by how violently the swap mangled them (most-changed
+first), and spells out the worst offender. Then validate the deck:
 
 ```bash
 python -m oulipo_memory_deck validate
@@ -84,7 +84,7 @@ For the compact cut-and-deal version, run `python -m oulipo_memory_deck render -
 
 ## Why there's no model writing the vignettes
 
-If a model writes the vignette, the swap is just decoration — you could delete it
+If a model writes the vignette, the swap is just decoration: you could delete it
 and nothing would change. The point is the other way around: the constraint hands
 you a strange seed, and you do the remembering. The kettle becoming a drawer is the
 prompt. The kitchen is yours.
@@ -103,7 +103,7 @@ generated/                gitignored render output
 ## How it connects
 
 Part of the narrative cluster with the [starforge demos](https://github.com/AthenaTheOwl?tab=repositories&q=starforge)
-— small experiments in constraint-driven storytelling that share one prose source
+which are small experiments in constraint-driven storytelling that share one prose source
 and ship as different playable shapes.
 
 ## Method update

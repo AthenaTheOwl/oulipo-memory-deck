@@ -1,4 +1,4 @@
-# AGENTS.md — oulipo-memory-deck
+# AGENTS.md: oulipo-memory-deck
 
 Operating contract for AI agents working on this deck.
 
